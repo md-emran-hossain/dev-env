@@ -41,7 +41,7 @@ return {
 
 		require('mason').setup({})
 		require('mason-lspconfig').setup({
-			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'lua_ls', 'svelte' },
+			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'lua_ls', 'svelte', 'eslint', 'tailwindcss' },
 		})
 
 		vim.lsp.config('*', {
