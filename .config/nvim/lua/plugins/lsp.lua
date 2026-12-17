@@ -41,7 +41,7 @@ return {
 
 		require('mason').setup({})
 		require('mason-lspconfig').setup({
-			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'gopls', 'lua_ls', 'svelte', 'eslint', 'tailwindcss' },
+			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'gopls', 'lua_ls', 'svelte', 'eslint', 'tailwindcss', 'bashls', 'pyright', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service', 'marksman' },
 		})
 
 		vim.lsp.config('*', {
