@@ -14,7 +14,7 @@ return {
 						path = 1,
 					}
 				},
-				lualine_x = { 'encoding' },
+				lualine_x = { 'lsp_status', 'encoding' },
 			},
 		})
 	end,
