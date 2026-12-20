@@ -38,10 +38,6 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 	{ desc = "Search & Replace word under cursor" })
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make current file executable" })
 
-vim.keymap.set("n", "<leader>ca", function()
-	require("cellular-automaton").start_animation("make_it_rain")
-end, { desc = "Make it rain! (Cellular Automaton)" })
-
 vim.keymap.set("n", "<leader>gg", ":LazyGit<CR>", { desc = "Open LazyGit" })
 
 vim.keymap.set("n", "<leader>u", vim.cmd.Undotree, { desc = "Toggle UndoTree" })
