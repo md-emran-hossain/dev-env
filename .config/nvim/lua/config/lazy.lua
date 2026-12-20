@@ -21,3 +21,5 @@ require("lazy").setup({
 		border = "rounded",
 	},
 })
+
+vim.cmd.packadd("nvim.undotree")

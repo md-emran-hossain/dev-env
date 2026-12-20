@@ -44,6 +44,8 @@ end, { desc = "Make it rain! (Cellular Automaton)" })
 
 vim.keymap.set("n", "<leader>gg", ":LazyGit<CR>", { desc = "Open LazyGit" })
 
+vim.keymap.set("n", "<leader>u", vim.cmd.Undotree, { desc = "Toggle UndoTree" })
+
 vim.keymap.set("n", "<leader><leader>", function()
 	vim.cmd("so")
 end, { desc = "Source current file (Reload config)" })
