@@ -11,5 +11,8 @@ return {
 			current_line_blame = true,
 			current_line_blame_opts = { delay = 200, virt_text_pos = "eol" },
 		})
+
+		vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns blame<CR>", { desc = "Git blame whole file" })
+		vim.keymap.set("n", "<leader>gd", "<cmd>Gitsigns diffthis<CR>", { desc = "Git diff file side by side" })
 	end
 }
