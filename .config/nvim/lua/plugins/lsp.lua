@@ -3,13 +3,7 @@ return {
 	dependencies = {
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
-		"hrsh7th/nvim-cmp",
-		"hrsh7th/cmp-nvim-lsp",
-		"hrsh7th/cmp-buffer",
-		"hrsh7th/cmp-path",
-		"saadparwaiz1/cmp_luasnip",
-		"L3MON4D3/LuaSnip",
-		"rafamadriz/friendly-snippets",
+		"saghen/blink.cmp",
 	},
 	config = function()
 		-- Shortcuts that only make sense when a language server is attached to the file
@@ -38,7 +32,7 @@ return {
 		})
 
 		vim.lsp.config('*', {
-			capabilities = require('cmp_nvim_lsp').default_capabilities(),
+			capabilities = require('blink.cmp').get_lsp_capabilities(),
 		})
 		vim.lsp.config('lua_ls', {
 			settings = {
@@ -51,32 +45,6 @@ return {
 		})
 		vim.lsp.config('intelephense', {
 			filetypes = { "php", "blade" }
-		})
-
-		local cmp = require('cmp')
-		local cmp_select = { behavior = cmp.SelectBehavior.Select }
-
-		-- this is the function that loads the extra snippets to nvim-cmp
-		require('luasnip.loaders.from_vscode').lazy_load()
-
-		cmp.setup({
-			sources = {
-				{ name = 'path' },
-				{ name = 'nvim_lsp' },
-				{ name = 'luasnip', keyword_length = 2 },
-				{ name = 'buffer',  keyword_length = 3 },
-			},
-			mapping = cmp.mapping.preset.insert({
-				['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
-				['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
-				['<C-y>'] = cmp.mapping.confirm({ select = true }),
-				['<C-Space>'] = cmp.mapping.complete(),
-			}),
-			snippet = {
-				expand = function(args)
-					require('luasnip').lsp_expand(args.body)
-				end,
-			},
 		})
 	end
 }
