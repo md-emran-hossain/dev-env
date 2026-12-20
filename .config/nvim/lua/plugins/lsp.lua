@@ -1,8 +1,6 @@
 return {
-	"VonHeikemen/lsp-zero.nvim",
-	branch = "v4.x",
+	"neovim/nvim-lspconfig",
 	dependencies = {
-		"neovim/nvim-lspconfig",
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
 		"hrsh7th/nvim-cmp",
@@ -14,29 +12,24 @@ return {
 		"rafamadriz/friendly-snippets",
 	},
 	config = function()
-		local lsp_zero = require('lsp-zero')
+		-- Shortcuts that only make sense when a language server is attached to the file
+		vim.api.nvim_create_autocmd('LspAttach', {
+			callback = function(args)
+				local bufnr = args.buf
+				local map = vim.keymap.set
 
-		-- lsp_attach is where you enable features that only work
-		-- if there is a language server active in the file
-		local lsp_attach = function(client, bufnr)
-			local map = vim.keymap.set
-
-			map('n', 'gd', vim.lsp.buf.definition, { buffer = bufnr, desc = "Go to definition" })
-			map('n', 'K', vim.lsp.buf.hover, { buffer = bufnr, desc = "Hover documentation" })
-			map('n', '<leader>vws', vim.lsp.buf.workspace_symbol, { buffer = bufnr, desc = "Search workspace symbols" })
-			map('n', '<leader>vd', vim.diagnostic.open_float, { buffer = bufnr, desc = "View diagnostic float" })
-			map('n', '[d', vim.diagnostic.goto_next, { buffer = bufnr, desc = "Next diagnostic" })
-			map('n', ']d', vim.diagnostic.goto_prev, { buffer = bufnr, desc = "Prev diagnostic" })
-			map('n', '<leader>vca', vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code action" })
-			map('n', '<leader>vrr', vim.lsp.buf.references, { buffer = bufnr, desc = "Find references" })
-			map('n', '<leader>vrn', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
-			map('n', '<F2>', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
-			map('i', '<C-h>', vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Signature help" })
-		end
-
-		lsp_zero.extend_lspconfig({
-			sign_text = true,
-			lsp_attach = lsp_attach,
+				map('n', 'gd', vim.lsp.buf.definition, { buffer = bufnr, desc = "Go to definition" })
+				map('n', 'K', vim.lsp.buf.hover, { buffer = bufnr, desc = "Hover documentation" })
+				map('n', '<leader>vws', vim.lsp.buf.workspace_symbol, { buffer = bufnr, desc = "Search workspace symbols" })
+				map('n', '<leader>vd', vim.diagnostic.open_float, { buffer = bufnr, desc = "View diagnostic float" })
+				map('n', '[d', vim.diagnostic.goto_next, { buffer = bufnr, desc = "Next diagnostic" })
+				map('n', ']d', vim.diagnostic.goto_prev, { buffer = bufnr, desc = "Prev diagnostic" })
+				map('n', '<leader>vca', vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code action" })
+				map('n', '<leader>vrr', vim.lsp.buf.references, { buffer = bufnr, desc = "Find references" })
+				map('n', '<leader>vrn', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
+				map('n', '<F2>', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
+				map('i', '<C-h>', vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Signature help" })
+			end,
 		})
 
 		require('mason').setup({})
