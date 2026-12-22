@@ -12,17 +12,17 @@ return {
 				local bufnr = args.buf
 				local map = vim.keymap.set
 
-				map('n', 'gd', vim.lsp.buf.definition, { buffer = bufnr, desc = "Go to definition" })
-				map('n', 'K', vim.lsp.buf.hover, { buffer = bufnr, desc = "Hover documentation" })
+				-- Drop duplicate results
+				map('n', 'gd', function()
+					vim.lsp.buf.definition({ on_list = function(opts)
+						local items = vim.list.unique(opts.items, function(i) return i.filename .. i.lnum .. ':' .. i.col end)
+						vim.fn.setloclist(0, {}, ' ', { title = opts.title, items = items })
+						vim.cmd(#items == 1 and 'silent lfirst' or 'lopen')
+					end })
+				end, { buffer = bufnr, desc = "Go to definition" })
 				map('n', '<leader>vws', vim.lsp.buf.workspace_symbol, { buffer = bufnr, desc = "Search workspace symbols" })
-				map('n', '<leader>vd', vim.diagnostic.open_float, { buffer = bufnr, desc = "View diagnostic float" })
-				map('n', '[d', vim.diagnostic.goto_next, { buffer = bufnr, desc = "Next diagnostic" })
-				map('n', ']d', vim.diagnostic.goto_prev, { buffer = bufnr, desc = "Prev diagnostic" })
-				map('n', '<leader>vca', vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code action" })
-				map('n', '<leader>vrr', vim.lsp.buf.references, { buffer = bufnr, desc = "Find references" })
-				map('n', '<leader>vrn', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
-				map('n', '<F2>', vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
-				map('i', '<C-h>', vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Signature help" })
+				map('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, { buffer = bufnr, desc = "Next diagnostic" })
+				map('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, { buffer = bufnr, desc = "Prev diagnostic" })
 			end,
 		})
 
@@ -42,6 +42,17 @@ return {
 					}
 				}
 			}
+		})
+		vim.lsp.config('ts_ls', {
+			init_options = {
+				plugins = {
+					{
+						name = 'typescript-svelte-plugin',
+						location = vim.fn.expand('$MASON/packages/svelte-language-server'),
+						languages = { 'svelte' },
+					},
+				},
+			},
 		})
 		vim.lsp.config('intelephense', {
 			filetypes = { "php", "blade" }
