@@ -6,7 +6,7 @@ return {
 		require("nvim-treesitter").install({
 			"html", "css", "javascript", "typescript", "tsx", "svelte", "json", "yaml",
 			"lua", "vim", "vimdoc", "bash", "query", "markdown", "dockerfile",
-			"gitignore", "markdown_inline", "php", "blade"
+			"gitignore", "markdown_inline", "php", "blade", "kotlin", "swift"
 		})
 
 		vim.api.nvim_create_autocmd("FileType", {

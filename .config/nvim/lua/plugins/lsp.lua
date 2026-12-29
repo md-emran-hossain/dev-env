@@ -28,7 +28,7 @@ return {
 
 		require('mason').setup({})
 		require('mason-lspconfig').setup({
-			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'gopls', 'lua_ls', 'svelte', 'eslint', 'tailwindcss', 'bashls', 'pyright', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service', 'marksman' },
+			ensure_installed = { 'html', 'cssls', 'emmet_ls', 'ts_ls', 'intelephense', 'gopls', 'lua_ls', 'svelte', 'eslint', 'tailwindcss', 'bashls', 'pyright', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service', 'marksman', 'kotlin_lsp' },
 		})
 
 		vim.lsp.config('*', {
@@ -57,5 +57,10 @@ return {
 		vim.lsp.config('intelephense', {
 			filetypes = { "php", "blade" }
 		})
+		-- Comes with the Swift toolchain, Mason doesn't have it
+		vim.lsp.config('sourcekit', {
+			filetypes = { 'swift' }
+		})
+		vim.lsp.enable('sourcekit')
 	end
 }
